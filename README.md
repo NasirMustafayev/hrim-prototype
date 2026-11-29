@@ -77,4 +77,4 @@ The server tests cover the tax engine, permissions, the working-day calendar and
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+All rights reserved. The source is public for viewing and evaluation only; no permission is granted to reuse it. See [LICENSE](LICENSE).
