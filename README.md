@@ -2,11 +2,9 @@
 
 HR management system for small companies: employees, attendance, recruitment and payroll.
 
-## Live demo
+## Demo
 
-https://hrimaz.up.railway.app
-
-Click **Try demo** on the landing page to explore a seeded company. The demo is read-only. Demo login: `<add demo account here>`
+The hosted demo is offline at the moment. You can run the same demo locally in a few minutes: follow [Running locally](#running-locally), open http://localhost:8000 and click **Try demo** on the landing page. It signs you in to a seeded, read-only company, with no account needed. The screenshots below were taken from it.
 
 ## Screenshots
 
