@@ -3,7 +3,7 @@
 # after 30 days. See docs/DEPLOY.md.
 services:
   - type: web
-    name: hrim
+    name: hrimaz
     runtime: node
     plan: free
     region: frankfurt
