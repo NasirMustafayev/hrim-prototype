@@ -28,7 +28,7 @@ import { apiLimiter, adminLoginLimiter } from './middleware/rate-limit.middlewar
 
 const app = express();
 
-// One proxy hop in front of the app (Railway). Required for req.ip — and so
+// One proxy hop in front of the app (Railway, Render). Required for req.ip — and so
 // for rate limiting — to reflect the real client rather than the proxy.
 app.set('trust proxy', 1);
 const PORT = Number(process.env.PORT) || 8080;
@@ -51,7 +51,9 @@ function getLocalIP() {
 const localIP = getLocalIP();
 
 // CORS configuration - allow localhost and local network IP
-const frontendUrl = process.env.FRONTEND_URL;
+// Render injects RENDER_EXTERNAL_URL (the service's public address), so a deploy
+// there works without FRONTEND_URL being set by hand.
+const frontendUrl = process.env.FRONTEND_URL || process.env.RENDER_EXTERNAL_URL;
 const derivedOrigins: string[] = [];
 if (frontendUrl) {
   try {

@@ -70,7 +70,7 @@ export const SMTP_SECURE = optional('SMTP_SECURE') === 'true';
 export const MAIL_FROM = optional('MAIL_FROM') ?? 'HRim <no-reply@hrim.app>';
 
 /** Public origin, used to build links in emails. */
-export const APP_URL = (optional('APP_URL') ?? 'http://localhost:8080').replace(/\/+$/, '');
+export const APP_URL = (optional('APP_URL') ?? optional('RENDER_EXTERNAL_URL') ?? 'http://localhost:8080').replace(/\/+$/, '');
 
 /** Where upgrade requests and other operator notifications are sent. */
 export const OPERATOR_EMAIL = optional('OPERATOR_EMAIL');

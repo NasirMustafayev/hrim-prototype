@@ -1,0 +1,15 @@
+name: Keep demo awake
+
+# Pings the free Render service so it does not sleep. Does nothing until the
+# repository variable DEMO_URL is set (see docs/DEPLOY.md).
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    if: ${{ vars.DEMO_URL != '' }}
+    steps:
+      - run: curl --fail --silent --show-error --max-time 60 "${{ vars.DEMO_URL }}/api/health"

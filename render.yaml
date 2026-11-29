@@ -1,0 +1,30 @@
+# Render Blueprint: one free web service that builds the frontend and the API and
+# serves both. The database is external (Neon): Render's free Postgres is deleted
+# after 30 days. See docs/DEPLOY.md.
+services:
+  - type: web
+    name: hrim
+    runtime: node
+    plan: free
+    region: frankfurt
+    healthCheckPath: /api/health
+    buildCommand: >-
+      npm ci --include=dev && npm run build &&
+      cd server && npm ci --include=dev && npx prisma generate && npm run build
+    startCommand: cd server && npx prisma migrate deploy && npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: NODE_ENV
+        value: production
+      # Same-origin: the server serves the frontend, so the API is just /api.
+      # Read at build time, so changing it needs a redeploy.
+      - key: VITE_API_BASE_URL
+        value: /api
+      # Neon connection string; paste it in the Render dashboard (not committed).
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_JWT_SECRET
+        generateValue: true
