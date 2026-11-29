@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Installed clock app (standalone window).
+ *
+ * This used to pin #root and the clock container to exactly 30rem with overflow
+ * hidden, sized for one card. Anything added next to or below that card — the
+ * employee's own record — either spilled off the left edge, where it could not
+ * be scrolled back, or was cut off at the bottom. The window is whatever size
+ * the user or OS gives it, so the layout follows the window instead. */
+@media (display-mode: standalone) {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+  }
+
+  body {
+    /* No overscroll bounce on iOS, but content taller than the window scrolls. */
+    overscroll-behavior: none;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+}
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 210 20% 98%;
+    --foreground: 218 50% 20%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 218 50% 20%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 218 50% 20%;
+
+    --primary: 218 100% 25%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 218 60% 40%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 210 20% 96%;
+    --muted-foreground: 218 20% 50%;
+
+    --accent: 218 80% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 218 20% 90%;
+    --input: 218 20% 90%;
+    --ring: 218 100% 25%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 218 100% 25%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 218 80% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 218 60% 30%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 218 80% 20%;
+    --sidebar-ring: 218 80% 50%;
+
+    /* Custom design tokens */
+    --gradient-primary: linear-gradient(135deg, hsl(218 100% 25%) 0%, hsl(218 80% 50%) 100%);
+    --gradient-card: linear-gradient(to bottom, hsl(0 0% 100%) 0%, hsl(210 20% 99%) 100%);
+    --shadow-sm: 0 1px 2px 0 hsl(215 25% 15% / 0.05);
+    --shadow-md: 0 4px 6px -1px hsl(215 25% 15% / 0.1);
+    --shadow-lg: 0 10px 15px -3px hsl(215 25% 15% / 0.1);
+    --transition-base: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    --background: 218 40% 8%;
+    --foreground: 210 20% 95%;
+
+    --card: 218 35% 12%;
+    --card-foreground: 210 20% 95%;
+
+    --popover: 218 35% 12%;
+    --popover-foreground: 210 20% 95%;
+
+    --primary: 218 100% 35%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 218 60% 45%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 218 30% 18%;
+    --muted-foreground: 218 12% 65%;
+
+    --accent: 218 80% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 218 30% 20%;
+    --input: 218 30% 20%;
+    --ring: 218 100% 35%;
+
+    --sidebar-background: 218 35% 10%;
+    --sidebar-foreground: 210 20% 95%;
+    --sidebar-primary: 218 80% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 218 30% 18%;
+    --sidebar-accent-foreground: 210 20% 95%;
+    --sidebar-border: 218 30% 20%;
+    --sidebar-ring: 218 80% 55%;
+
+    --gradient-primary: linear-gradient(135deg, hsl(218 100% 35%) 0%, hsl(218 80% 55%) 100%);
+    --gradient-card: linear-gradient(to bottom, hsl(218 35% 12%) 0%, hsl(218 30% 14%) 100%);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+}
+
+/* Logo theming */
+@layer components {
+  .app-logo {
+    transition: filter 200ms ease;
+  }
+  .app-logo-white {
+    filter: brightness(0) invert(1);
+  }
+  .app-logo-oxford-blue {
+    /* Oxford blue filter: converts any color to #002147 (Oxford blue) - dark blue */
+    filter: brightness(0) saturate(100%) invert(8%) sepia(99%) saturate(4843%) hue-rotate(206deg) brightness(96%) contrast(96%);
+  }
+}

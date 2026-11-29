@@ -1,0 +1,20 @@
+{
+  "package_manager": "npm",
+  "phases": {
+    "install": {
+      "cmds": [
+        "npm install",
+        "cd server && npm install"
+      ]
+    },
+    "build": {
+      "cmds": [
+        "npm run build",
+        "cd server && npm run build"
+      ]
+    }
+  },
+  "start": {
+    "cmd": "cd server && npm run build && npm start"
+  }
+}

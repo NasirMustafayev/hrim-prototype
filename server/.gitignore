@@ -1,0 +1,5 @@
+# Environment files. Only the *.example templates are committed.
+.env
+.env.*
+!.env.example
+!.env.production.example
