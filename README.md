@@ -4,7 +4,7 @@ HR management system for small companies: employees, attendance, recruitment and
 
 ## Live demo
 
-https://hrim-mbk9.onrender.com
+https://hrimaz.onrender.com
 
 Click **Try demo** on the landing page to explore a seeded, read-only company. No account is needed.
 
